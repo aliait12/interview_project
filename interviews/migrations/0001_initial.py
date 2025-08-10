@@ -22,7 +22,7 @@ class Migration(migrations.Migration):
                 ('filiere', models.CharField(max_length=255)),
                 ('branche', models.CharField(max_length=255)),
                 ('lieu', models.CharField(max_length=255)),
-                ('typeContrat', models.CharField(max_length=50)),
+                ('typecontrat', models.CharField(max_length=50)),
                 ('salaire', models.CharField(max_length=50)),
             ],
         ),

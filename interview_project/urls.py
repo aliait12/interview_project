@@ -1,12 +1,7 @@
 from django.contrib import admin
-from django.urls import path
-from interviews.views import question_form
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('recruteur/questions/', question_form, name='question_form'),
+    path('', include('interviews.urls')),  # Inclure tes urls interviews
 ]
-# urlpatterns = [
-#     path('admin/', admin.site.urls),
-#     path('', include('interviews.urls')),  # attention au pluriel 'interviews'
-# ]
