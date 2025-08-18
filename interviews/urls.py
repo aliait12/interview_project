@@ -2,9 +2,21 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('recruteur/questions/', views.question_form, name='question_form'),  # ta route existante
-    path('recruteur/offre/<str:offre_id>/candidats/', views.liste_candidats_offre, name='liste_candidats_offre'),
+    path('api/recruteur/offres/<str:offre_id>/questions', views.OffreQuestionsView.as_view(), name='OffreQuestionsView'),
+    path('api/recruteur/offre/<str:offre_id>/candidats/', views.api_candidats_offre, name='api_candidats_offre'),
     path('recruteur/offre/<str:offre_id>/candidat/<str:candidat_id>/generer-lien/', views.generer_lien_entretien, name='generer_lien_entretien'),
-        path('entretien/<uuid:token>/', views.vue_entretien, name='vue_entretien'),
+    path('entretien/<uuid:token>/', views.vue_entretien, name='vue_entretien'),
+    path('api/candidat/<str:candidat_id>/update-status/', views.update_candidat_status, name='update_candidat_status'),
+    path("api/send-interview-links/", views.send_interview_links, name="send_interview_links"),
+    path("api/interview/<uuid:token>/", views.interview_api_view, name="interview_api_view"),
+    path("api/candidat/<str:candidat_id>/", views.get_candidat, name="get_candidat"),
+    path('api/current-candidat/', views.current_candidat, name='current_candidat'),
+    path('api/current-candidat/applications/', views.candidat_applications, name='candidat_applications'),
+    path('api/current-candidat/interviews/', views.candidat_interviews, name='candidat_interviews'),
+
+    path('api/entretiens/<uuid:token>/statut/', views.statut_entretien, name='interview-status'),
+    path('api/entretiens/<uuid:token>/demarrer/', views.demarrer_entretien, name='start-interview'),
+    path('api/entretiens/<uuid:token>/completer/', views.completer_entretien, name='complete-interview'),
+    # path('api/entretiens/<uuid:token>/termine/', views.marquer_termine, name='entretien-termine'),
 
 ]

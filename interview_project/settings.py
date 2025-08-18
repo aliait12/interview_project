@@ -53,9 +53,57 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'corsheaders.middleware.CorsMiddleware',
 ]
+
+# Pour autoriser toutes les origines (test seulement)
+CORS_ALLOW_ALL_ORIGINS = True
+
+# OU pour autoriser seulement ton React local
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",  # React frontend local
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
 ]
+# CORS_ALLOWED_ORIGINS = [
+#     "http://localhost:3000",  # React frontend local
+# ]
+
+# 4. Pour les requêtes avec credentials (cookies, auth)
+CORS_ALLOW_CREDENTIALS = True
+
+# 5. Headers autorisés
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
+
+import os
+
+# Media files
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+# File upload settings
+FILE_UPLOAD_MAX_MEMORY_SIZE = 52428800  # 50MB
+DATA_UPLOAD_MAX_MEMORY_SIZE = 52428800  # 50MB
+
+
+# REST Framework
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+    ],
+    'DEFAULT_PARSER_CLASSES': [
+        'rest_framework.parsers.JSONParser',
+        'rest_framework.parsers.MultiPartParser',
+    ],
+}
+
 
 
 ROOT_URLCONF = 'interview_project.urls'
@@ -76,6 +124,7 @@ TEMPLATES = [
     },
 ]
 
+
 WSGI_APPLICATION = 'interview_project.wsgi.application'
 
 
@@ -85,9 +134,9 @@ WSGI_APPLICATION = 'interview_project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'interview_db',       # Remplace par le nom de ta base PostgreSQL
+        'NAME': 'db_interview',       # Remplace par le nom de ta base PostgreSQL
         'USER': 'postgres',      # Remplace par ton utilisateur PostgreSQL
-        'PASSWORD': 'admin123', # Remplace par ton mot de passe PostgreSQL
+        'PASSWORD': 'Mehdi2005', # Remplace par ton mot de passe PostgreSQL
         'HOST': 'localhost',            # ou l'IP de ton serveur PostgreSQL
         'PORT': '5432',                 # port par défaut PostgreSQL
     }
@@ -135,3 +184,11 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'dafraouimehdi05@gmail.com'
+EMAIL_HOST_PASSWORD = 'Mehdi2005'
