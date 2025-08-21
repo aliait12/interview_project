@@ -45,6 +45,9 @@ class EntretienSerializer(serializers.ModelSerializer):
     offre_titre = serializers.CharField(source='offre.titre', read_only=True)
     candidat_email = serializers.CharField(source='candidat.email', read_only=True)
 
+    video_reponses = serializers.FileField(use_url=True, required=False, allow_null=True)
+
+
     class Meta:
         model = Entretien
         fields = [
@@ -55,7 +58,8 @@ class EntretienSerializer(serializers.ModelSerializer):
             'date_limite',
             'termine',
             'offre_titre',
-            'candidat_email'
+            'candidat_email',
+            'video_reponses',
         ]
         read_only_fields = ['token', 'date_creation', 'statut']
 

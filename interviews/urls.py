@@ -1,5 +1,7 @@
 from django.urls import path
 from . import views
+from django.conf.urls.static import static
+from django.conf import settings
 
 urlpatterns = [
     path('api/recruteur/offres/<str:offre_id>/questions', views.OffreQuestionsView.as_view(), name='OffreQuestionsView'),
@@ -19,4 +21,7 @@ urlpatterns = [
     path('api/entretiens/<uuid:token>/completer/', views.completer_entretien, name='complete-interview'),
     # path('api/entretiens/<uuid:token>/termine/', views.marquer_termine, name='entretien-termine'),
 
-]
+    path('api/entretiens/termine/', views.entretiens_termine, name='entretiens_termine'),
+
+
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

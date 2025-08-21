@@ -596,6 +596,8 @@ from datetime import timedelta
 from django.core.files.base import ContentFile
 import logging
 from django.db import transaction
+from .serializers import EntretienSerializer, QuestionSelectionneeSerializer
+
 
 logger = logging.getLogger(__name__)
 
@@ -814,7 +816,60 @@ def completer_entretien(request, token):
 
 
 
+@api_view(['GET'])
+def entretiens_termine(request):
+    """
+    Retourne la liste des entretiens terminés avec vidéos et questions sélectionnées.
+    """
+    try:
+        entretiens = Entretien.objects.filter(termine=True).prefetch_related(
+            'questions_selectionnees__question',
+        ).select_related('candidat', 'offre')
+        
+        data = []
+        for entretien in entretiens:
 
+            # Gestion de l'URL vidéo
+            # Ex : http://localhost:8000/media/entretiens/entretien_1.webm
+            video_url = None
+            if entretien.video_reponses and hasattr(entretien.video_reponses, 'url'):
+                try:
+                    video_url = request.build_absolute_uri(entretien.video_reponses.url)
+                except (ValueError, Exception):
+                    video_url = None
+            
+            # Vérification que le candidat et l'offre existent
+            candidat_nom = entretien.candidat.nomComplet if entretien.candidat else "Non spécifié"
+            candidat_email = entretien.candidat.email if entretien.candidat else ""
+            
+            data.append({
+                'id': entretien.id,
+                'token': entretien.token,
+                'candidat_nom': candidat_nom,
+                'candidat_email': candidat_email,
+                'offre': {
+                    'id': entretien.offre.id if entretien.offre else None,
+                    'titre': entretien.offre.titre if entretien.offre else "Offre supprimée",
+                    'description': entretien.offre.description if entretien.offre else ""
+                },
+                'video_reponses': video_url,
+                'date_creation': entretien.date_creation,
+                'date_limite': entretien.date_limite,
+                'statut': entretien.statut,
+                'termine': entretien.termine,
+                'questions_selectionnees': QuestionSelectionneeSerializer(
+                    entretien.questions_selectionnees.all(), 
+                    many=True
+                ).data
+            })
+
+        return Response(data)
+    
+    except Exception as e:
+        return Response(
+            {'error': f'Une erreur est survenue: {str(e)}'}, 
+            status=500
+        )
 
 
 
